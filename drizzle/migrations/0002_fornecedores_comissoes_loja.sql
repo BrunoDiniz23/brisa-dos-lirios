@@ -1,0 +1,25 @@
+CREATE TABLE public.local_suppliers (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL CHECK (char_length(name) BETWEEN 1 AND 100), contact text NOT NULL DEFAULT '', active boolean NOT NULL DEFAULT true, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.local_suppliers TO authenticated; GRANT ALL ON public.local_suppliers TO service_role;
+ALTER TABLE public.local_suppliers ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Admins manage local suppliers" ON public.local_suppliers FOR ALL TO authenticated USING (public.has_role(auth.uid(),'admin')) WITH CHECK (public.has_role(auth.uid(),'admin'));
+CREATE INDEX local_suppliers_name_idx ON public.local_suppliers(name,id);
+CREATE TABLE public.product_partnerships (product_id uuid PRIMARY KEY REFERENCES public.products(id) ON DELETE CASCADE, supplier_id uuid NOT NULL REFERENCES public.local_suppliers(id), supplier_percent numeric(5,2) NOT NULL CHECK (supplier_percent BETWEEN 0 AND 100));
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.product_partnerships TO authenticated; GRANT ALL ON public.product_partnerships TO service_role;
+ALTER TABLE public.product_partnerships ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Admins manage partnerships" ON public.product_partnerships FOR ALL TO authenticated USING (public.has_role(auth.uid(),'admin')) WITH CHECK (public.has_role(auth.uid(),'admin'));
+CREATE INDEX product_partnerships_supplier_idx ON public.product_partnerships(supplier_id);
+CREATE TABLE public.supplier_sale_shares (order_item_id uuid PRIMARY KEY REFERENCES public.order_items(id) ON DELETE CASCADE, order_id uuid NOT NULL REFERENCES public.orders(id) ON DELETE CASCADE, supplier_id uuid NOT NULL REFERENCES public.local_suppliers(id), supplier_name text NOT NULL, supplier_percent numeric(5,2) NOT NULL, sale_base_cents integer NOT NULL CHECK (sale_base_cents>=0), supplier_cents integer NOT NULL CHECK (supplier_cents>=0), paid_at timestamptz, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.supplier_sale_shares TO authenticated; GRANT UPDATE(paid_at) ON public.supplier_sale_shares TO authenticated; GRANT ALL ON public.supplier_sale_shares TO service_role;
+ALTER TABLE public.supplier_sale_shares ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Admins read supplier shares" ON public.supplier_sale_shares FOR SELECT TO authenticated USING(public.has_role(auth.uid(),'admin'));
+CREATE POLICY "Admins settle supplier shares" ON public.supplier_sale_shares FOR UPDATE TO authenticated USING(public.has_role(auth.uid(),'admin')) WITH CHECK(public.has_role(auth.uid(),'admin'));
+CREATE INDEX supplier_sale_shares_order_idx ON public.supplier_sale_shares(order_id); CREATE INDEX supplier_sale_shares_supplier_idx ON public.supplier_sale_shares(supplier_id,created_at);
+CREATE FUNCTION public.capture_supplier_sale_share() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ DECLARE agreement record; sale_order record; net_base integer; BEGIN
+SELECT pp.supplier_id,pp.supplier_percent,s.name INTO agreement FROM public.product_partnerships pp JOIN public.local_suppliers s ON s.id=pp.supplier_id WHERE pp.product_id=NEW.product_id;
+IF NOT FOUND THEN RETURN NEW; END IF;
+SELECT subtotal_cents,discount_cents INTO sale_order FROM public.orders WHERE id=NEW.order_id;
+net_base:=GREATEST(0,round((NEW.quantity::numeric*NEW.price_cents)*(1-LEAST(sale_order.discount_cents::numeric/NULLIF(sale_order.subtotal_cents,0),1)))::integer);
+INSERT INTO public.supplier_sale_shares(order_item_id,order_id,supplier_id,supplier_name,supplier_percent,sale_base_cents,supplier_cents) VALUES(NEW.id,NEW.order_id,agreement.supplier_id,agreement.name,agreement.supplier_percent,net_base,round(net_base::numeric*agreement.supplier_percent/100)::integer);
+RETURN NEW; END; $$;
+REVOKE EXECUTE ON FUNCTION public.capture_supplier_sale_share() FROM PUBLIC,anon,authenticated;
+CREATE TRIGGER capture_supplier_share AFTER INSERT ON public.order_items FOR EACH ROW EXECUTE FUNCTION public.capture_supplier_sale_share();

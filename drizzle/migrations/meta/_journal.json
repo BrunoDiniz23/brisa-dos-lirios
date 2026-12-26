@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797955433398,
+      "tag": "0000_loja_blog_contas",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797958073627,
+      "tag": "0001_equipe_acesso_geral",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798223811609,
+      "tag": "0002_fornecedores_comissoes_loja",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798223981412,
+      "tag": "0003_aulas_compartilhadas",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798225817595,
+      "tag": "0004_papel_professor",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798225843688,
+      "tag": "0005_hierarquia_e_agenda_professor",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798226070087,
+      "tag": "0006_programador_e_gestao_de_usuarios",
+      "breakpoints": true
+    }
+  ]
+}

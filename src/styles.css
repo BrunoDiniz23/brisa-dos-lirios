@@ -1,0 +1,323 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-surface: var(--surface);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-champagne: var(--champagne);
+  --color-peach: var(--peach);
+  --color-peach-soft: var(--peach-soft);
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-script: "Dancing Script", "Fraunces", cursive;
+  --font-sans: "Quicksand", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+  /* Brisa dos Lírios — pôr do sol suave: pêssego, rosa pétala, creme solar e sálvia */
+  --background: oklch(0.968 0.022 52);
+  --foreground: oklch(0.27 0.036 22);
+  --card: oklch(0.992 0.01 62 / 88%);
+  --card-foreground: oklch(0.27 0.036 22);
+  --popover: oklch(0.994 0.01 62);
+  --popover-foreground: oklch(0.27 0.036 22);
+  --primary: oklch(0.56 0.118 22);
+  --primary-foreground: oklch(0.992 0.01 68);
+  --secondary: oklch(0.942 0.032 54);
+  --secondary-foreground: oklch(0.3 0.038 22);
+  --muted: oklch(0.944 0.024 44);
+  --muted-foreground: oklch(0.45 0.032 26);
+  --accent: oklch(0.922 0.044 26);
+  --accent-foreground: oklch(0.28 0.04 20);
+  --destructive: oklch(0.54 0.16 20);
+  --destructive-foreground: oklch(0.99 0.01 68);
+  --border: oklch(0.52 0.06 24 / 16%);
+  --input: oklch(0.52 0.06 24 / 24%);
+  --ring: oklch(0.6 0.12 22);
+  --surface: oklch(0.955 0.026 38 / 76%);
+  --rose: oklch(0.56 0.118 18);
+  --rose-soft: oklch(0.925 0.046 18);
+  --sage: oklch(0.49 0.068 148);
+  --sage-soft: oklch(0.935 0.028 145);
+  --champagne: oklch(0.64 0.092 64);
+  --peach: oklch(0.72 0.105 46);
+  --peach-soft: oklch(0.945 0.044 52);
+
+  /* Gradiente pôr do sol luminoso */
+  --sunset-bg:
+    radial-gradient(ellipse 75% 48% at 14% 8%, oklch(0.95 0.075 68 / 85%), transparent 68%),
+    radial-gradient(ellipse 68% 45% at 88% 12%, oklch(0.91 0.078 14 / 80%), transparent 70%),
+    radial-gradient(ellipse 72% 52% at 50% 52%, oklch(0.945 0.056 38 / 72%), transparent 72%),
+    radial-gradient(ellipse 80% 45% at 22% 92%, oklch(0.92 0.048 330 / 60%), transparent 72%),
+    linear-gradient(
+      180deg,
+      oklch(0.968 0.046 72) 0%,
+      oklch(0.946 0.054 44) 36%,
+      oklch(0.934 0.048 22) 68%,
+      oklch(0.942 0.036 338) 100%
+    );
+}
+
+.dark {
+  color-scheme: dark;
+  /* Crepúsculo suave: ameixa, rosa entardecer, mel e sálvia lunar */
+  --background: oklch(0.19 0.028 18);
+  --foreground: oklch(0.955 0.018 68);
+  --card: oklch(0.24 0.03 18 / 84%);
+  --card-foreground: oklch(0.955 0.018 68);
+  --popover: oklch(0.245 0.03 18);
+  --popover-foreground: oklch(0.955 0.018 68);
+  --primary: oklch(0.73 0.115 24);
+  --primary-foreground: oklch(0.19 0.028 18);
+  --secondary: oklch(0.285 0.034 20);
+  --secondary-foreground: oklch(0.955 0.018 68);
+  --muted: oklch(0.275 0.03 18);
+  --muted-foreground: oklch(0.8 0.022 52);
+  --accent: oklch(0.32 0.046 18);
+  --accent-foreground: oklch(0.955 0.018 68);
+  --destructive: oklch(0.72 0.14 20);
+  --destructive-foreground: oklch(0.19 0.028 18);
+  --border: oklch(0.92 0.03 52 / 16%);
+  --input: oklch(0.92 0.03 52 / 26%);
+  --ring: oklch(0.75 0.115 24);
+  --surface: oklch(0.245 0.032 14 / 72%);
+  --rose: oklch(0.77 0.11 18);
+  --rose-soft: oklch(0.32 0.048 16);
+  --sage: oklch(0.74 0.068 148);
+  --sage-soft: oklch(0.28 0.034 148);
+  --champagne: oklch(0.8 0.088 68);
+  --peach: oklch(0.78 0.105 46);
+  --peach-soft: oklch(0.31 0.045 40);
+
+  --sunset-bg:
+    radial-gradient(ellipse 75% 48% at 14% 8%, oklch(0.32 0.075 44 / 80%), transparent 68%),
+    radial-gradient(ellipse 68% 45% at 88% 12%, oklch(0.29 0.075 10 / 80%), transparent 70%),
+    radial-gradient(ellipse 72% 52% at 50% 54%, oklch(0.25 0.052 340 / 70%), transparent 72%),
+    linear-gradient(
+      180deg,
+      oklch(0.22 0.038 28) 0%,
+      oklch(0.195 0.034 12) 45%,
+      oklch(0.18 0.032 332) 100%
+    );
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-padding-top: 88px;
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-background);
+    background-image: var(--sunset-bg);
+    background-attachment: fixed;
+    background-size: cover;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  :is(a, button, summary, input, textarea, select):focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+@utility font-script {
+  font-family: var(--font-script);
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+/* Botões fofos em formato pétala/pílula com toque suave */
+@utility btn-petal-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-image: linear-gradient(135deg, var(--rose) 0%, var(--peach) 100%);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 6px 20px -8px color-mix(in oklch, var(--rose) 55%, transparent);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+    box-shadow: 0 10px 24px -8px color-mix(in oklch, var(--rose) 62%, transparent);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+@utility btn-petal-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  border: 1.5px solid color-mix(in oklch, var(--rose) 38%, transparent);
+  background-color: var(--card);
+  color: var(--foreground);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(8px);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    border-color 180ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    background-color: var(--rose-soft);
+    border-color: var(--rose);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Moldura quadrada fofa com passe-partout delicado */
+@utility frame-square-floral {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  padding: 0.5rem;
+  box-shadow: 0 12px 32px -18px color-mix(in oklch, var(--rose) 32%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+/* Superfície translúcida leve sobre o céu de pôr do sol */
+@utility card-sunset {
+  border-radius: 1.25rem;
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px -20px color-mix(in oklch, var(--foreground) 16%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes lily-sway {
+    0%,
+    100% {
+      transform: rotate(-3deg) translateY(0px);
+    }
+    50% {
+      transform: rotate(3deg) translateY(-1.5px);
+    }
+  }
+
+  @keyframes mandala-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes mandala-spin-reverse {
+    from {
+      transform: rotate(360deg);
+    }
+    to {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes petal-drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(6px, -8px, 0) rotate(9deg);
+    }
+  }
+
+  .anim-lily-sway {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: lily-sway 5.8s ease-in-out infinite;
+  }
+
+  .anim-mandala-slow {
+    transform-origin: center;
+    animation: mandala-spin 72s linear infinite;
+  }
+
+  .anim-mandala-reverse {
+    transform-origin: center;
+    animation: mandala-spin-reverse 96s linear infinite;
+  }
+
+  .anim-petal-drift {
+    animation: petal-drift 9s ease-in-out infinite;
+  }
+
+  .anim-petal-drift-delayed {
+    animation: petal-drift 11.5s ease-in-out 1.8s infinite;
+  }
+}

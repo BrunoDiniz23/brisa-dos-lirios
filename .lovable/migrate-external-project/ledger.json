@@ -1,0 +1,10 @@
+{
+  "source": "Code archive supplied 2026-12-25; same Brisa project, visual merge only pending scope choice",
+  "capabilities": [
+    {"capability":"Public visual identity and collective copy","source":"Archive home, liquid logo and styles","outcome":"merge into current pages","status":"in_progress","next_action":"browser verification"},
+    {"capability":"Current accounts, team permissions, Cloud records, checkout and comments","source":"Existing project","outcome":"preserve without replacing from archive","status":"preserved","next_action":null},
+    {"capability":"Radio playlist and volume fade","source":"Existing verified adjustment","outcome":"preserve; archive changes playlist behavior","status":"preserved","next_action":null},
+    {"capability":"New teacher portals, CRM, launch tools and products","source":"Archive; includes browser-only persistence and PIN access","outcome":"hold pending scope choice; require secure shared storage before activation","status":"pending_user_choice","next_action":"User chooses visual-only or additional modules"},
+    {"capability":"Schema, auth identities, records, storage, providers and public endpoints","source":"Same project; no data export","outcome":"no migration or replacement needed for visual merge","status":"not_changed","next_action":null}
+  ]
+}
